@@ -95,8 +95,11 @@ npm run seed
 
 Manager credentials:
 
+```text
 Email: manager@gmail.com
+
 Password: 12345678
+```
 
 Start the application:
 

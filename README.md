@@ -87,6 +87,17 @@ Install dependencies:
 npm install
 ```
 
+Create the default manager account:
+
+```bash
+npm run seed
+```
+
+Manager credentials:
+
+Email: manager@gmail.com
+Password: 12345678
+
 Start the application:
 
 ```bash
@@ -116,15 +127,16 @@ src
 ├── middlewares
 ├── models
 ├── routes
+├── utils
 ├── app.js
 └── server.js
 ```
 
 ## Assumptions & Trade-offs
 
-* This repository contains only the backend implementation.
-* MongoDB Atlas is used as the database.
-* Authentication is implemented using JWT stored in HTTP-only cookies.
-* Employees can only create and view their own expenses.
-* Managers can review only pending expense requests.
-
+- This repository contains only the backend implementation.
+- MongoDB Atlas is used as the database.
+- Authentication is implemented using JWT stored in HTTP-only cookies.
+- Login and signup endpoints only return a success response. The authenticated user is retrieved through the `GET /api/v1/auth/me` endpoint, which serves as the single source of truth for the current user.
+- Employees can only create and view their own expenses.
+- Managers can review only pending expense requests.

@@ -1,36 +1,5 @@
-import jwt from "jsonwebtoken";
 import User from "../models/User.js";
-
-const signToken = (id) => {
-  return jwt.sign(
-    { id },
-    process.env.JWT_SECRET,
-    {
-      expiresIn: process.env.JWT_EXPIRES_IN,
-    }
-  );
-};
-
-const createSendToken = (user, statusCode, res) => {
-  const token = signToken(user._id);
-
-  res.cookie("jwt", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-  });
-
-  user.password = undefined;
-
-  res.status(statusCode).json({
-    status: "success",
-    data: {
-      user,
-    },
-  });
-};
-
+import { sendAuthResponse } from "../utils/auth-helpers.js";
 
 export const signup = async (req, res, next) => {
   try {
@@ -51,15 +20,13 @@ export const signup = async (req, res, next) => {
       password,
     });
 
-    createSendToken(user, 201, res);
+    sendAuthResponse(user, 201, res);
 
   } catch (err) {
     next(err);
   }
 
 };
-
-
 
 export const login = async (req, res, next) => {
   try {
@@ -87,7 +54,7 @@ export const login = async (req, res, next) => {
 
     }
 
-    createSendToken(user, 200, res);
+    sendAuthResponse(user, 200, res);
 
   } catch (err) {
     next(err);

@@ -4,8 +4,6 @@ import mongoose from "mongoose";
 import app from "./app.js";
 
 const PORT = process.env.PORT || 3000;
-
-console.log(process.env.DATABASE_URL);
 mongoose
   .connect(process.env.DATABASE_URL)
   .then(() => {

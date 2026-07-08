@@ -1,7 +1,6 @@
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 
-
 const signToken = (id) => {
   return jwt.sign(
     { id },
@@ -11,7 +10,6 @@ const signToken = (id) => {
     }
   );
 };
-
 
 const createSendToken = (user, statusCode, res) => {
   const token = signToken(user._id);
@@ -32,7 +30,6 @@ const createSendToken = (user, statusCode, res) => {
     },
   });
 };
-
 
 
 export const signup = async (req, res, next) => {

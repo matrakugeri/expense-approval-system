@@ -2,10 +2,12 @@
   "name": "expense-approval-system",
   "version": "1.0.0",
   "description": "",
+  "type":"module",
   "main": "src/server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon src/server.js"
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
   },
   "author": "Geraldo Matraku",
   "license": "ISC",

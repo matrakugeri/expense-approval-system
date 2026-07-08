@@ -1,0 +1,13 @@
+services:
+  backend:
+    build: .
+
+    container_name: expense-approval-system
+
+    ports:
+      - "3000:3000"
+
+    env_file:
+      - config/.env
+
+    restart: unless-stopped

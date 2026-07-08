@@ -97,7 +97,6 @@ Manager credentials:
 
 ```text
 Email: manager@gmail.com
-
 Password: 12345678
 ```
 
@@ -132,6 +131,7 @@ src
 ├── routes
 ├── utils
 ├── app.js
+├── seed.js
 └── server.js
 ```
 

@@ -42,7 +42,6 @@ export const createExpense = async (
 
 };
 
-
 export const getMyExpenses = async (
   req,
   res,
@@ -55,7 +54,6 @@ export const getMyExpenses = async (
       createdBy: req.user._id,
     });
 
-
     res.status(200).json({
       status:"success",
       results: expenses.length,
@@ -64,13 +62,10 @@ export const getMyExpenses = async (
       }
     });
 
-
   } catch(err){
     next(err);
   }
-
 };
-
 
 export const getPendingExpenses = async (
   req,
